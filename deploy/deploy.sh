@@ -2,7 +2,7 @@
 # Ship the `production` branch on the one-VM stack. Run from anywhere; it works on the checkout it
 # lives in. Steps: fetch and hard-reset to origin/production (the branch CI fast-forwards only after
 # every check passed on master), keep the running app and MCP images as :previous, build both with
-# the commit baked in (Datadog version and source links), restart them and wait for their health
+# the commit baked in (trace version and commit tags), restart them and wait for their health
 # checks, then recreate Caddy (it does not reload a changed bind-mounted Caddyfile) and require a
 # real TLS-verified public MCP initialize. If app or MCP never turn healthy the previous images go
 # back and the script exits 1; the commit is then not retried until production moves again.
